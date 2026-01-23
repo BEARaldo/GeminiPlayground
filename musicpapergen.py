@@ -25,7 +25,7 @@ text = albumArtGen(input("teste do gemini:"))
 # print (text)
 '''
 
-# pollinations api key = sk_bGDPCeSuFFB3XpOyn7sfUib1ayj0EjoT
+# pollinations api key = VAI ATRAS DE UMA
 
 import requests
 # Gemini dicionario para o prompt
@@ -43,18 +43,22 @@ visual_prompts = {
 ###
 
 
-apiKey = 'Bearer whoknows'
+apiKey = "Bearer whoknows"
 # url = f"https://pollinations.ai/p/{prompt}"
 #
 # response = requests.get(url)
-nomeMusica='Evolution'
-nomeArtista='symphony x'
-sensacao='melancolico'
+# nomeMusica='Evolution'
+# nomeArtista='symphony x'
+# sensacao='melancolico'
+nomeMusica= input("nome do musica: ")
+nomeArtista= input("\nnome do artista: ")
+sensacao = input(f"\nsensacao: escreva uma das chaves:\n{(lambda d: '\n'.join([f"{k}: {v}" for k, v in d.items()]))(visual_prompts)}\nSua escolha: ")
+                 # {(lambda x: '\n'.join(x))(visual_prompts)}\n\nEscolha: ")
 keywords_visuais = visual_prompts.get(sensacao, "atmospheric, expressive art style")
-prompt = f"Album cover art, conceptual art inspired by '{nomeMusica}' by '{nomeArtista}'. {keywords_visuais}. Highly detailed, cinematic composition, stunning visuals. clean art, textless, no typography"
+prompt = f"Album cover art, conceptual art inspired by '{nomeMusica}' by '{nomeArtista}'. {keywords_visuais}. Highly detailed, epic composition, stunning visuals. clean art, textless, no typography"
 image_url= f"https://gen.pollinations.ai/image/{prompt}?model=nanobanana"
 
-input(f"Prompt enviado para API: {prompt}")
+input(f"\nPrompt enviado para API:\n{prompt}")
 
 response = requests.get(image_url,
             headers={
